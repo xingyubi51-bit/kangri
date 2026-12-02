@@ -1,0 +1,44 @@
+{
+  "name": "淞沪会战系列统一底图（第一集）",
+  "coordinate_system": {
+    "projection": "Web Mercator",
+    "S": 33554432,
+    "origin": {
+      "lon": 121.47,
+      "lat": 31.24
+    },
+    "unit": "meter"
+  },
+  "files": [
+    {
+      "path": "asia.jpg",
+      "bytes": 1770331,
+      "sha256": "d5609189c61d60759da86c479cfe0f9f1d48fb094a9cc6ebc1297b566c306aa4"
+    },
+    {
+      "path": "asia.meta.json",
+      "bytes": 107,
+      "sha256": "216fc64d3e0d0530df1c166a6c29bc65aaa44980eb4178faf406a2d17b858686"
+    },
+    {
+      "path": "region.jpg",
+      "bytes": 853417,
+      "sha256": "3f5896f9cc2dcbffb677f19a65cefc41ad92e2592309e0a0670da02fa30d9c91"
+    },
+    {
+      "path": "region.meta.json",
+      "bytes": 114,
+      "sha256": "fa5e68287670ed1571f30a4561293441b1edbccd7fb80ff97197ec7ef0faa11e"
+    },
+    {
+      "path": "geo.json",
+      "bytes": 3967683,
+      "sha256": "820c8889a216bab5e3bd2816dcfb4cadae17e383d67cd4f0d071cef2a5d087bd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3857,
+      "sha256": "8eabf355994c8257c36be0f4f6ef2d906f6da243f04556a49c148ae015b3fb35"
+    }
+  ]
+}
