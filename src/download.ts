@@ -37,5 +37,5 @@ export async function zipCovers(list: Chapter[]) {
     const blob = await (await fetch(c.cover)).blob();
     dir.file(c.coverFile, blob);
   }
-  saveBlob(await zip.generateAsync({ type: "blob" }), "烽火中的学习_篇一_封面(1920x1080).zip");
+  saveBlob(await zip.generateAsync({ type: "blob" }), "烽火中的学习_全部封面(1920x1080).zip");
 }

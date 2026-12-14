@@ -4,7 +4,8 @@
 输出：covers/第NNN章_封面.jpg（1920×1080）。素材原图体积较大，未随源码打包。
 """
 import subprocess,os,sys
-F='fonts/NotoSansSC_900Black.ttf'
+F='fonts/NotoSansSC-Black.otf'  # 思源黑体 Black（SIL OFL），可从 notofonts/noto-cjk 仓库下载
+TRIM={40:'7%',41:'2%'}  # 个别扫描件带白边，先裁掉
 C={ # n: (l1,l2,sub,gravity,side,scale)
 1:("三支军队，一场考试","谁学得最快？","1931 · 日军、国军、红军，各自手里有什么牌","center","L",1),
 2:("头号敌人是苏联","先动手的却是中国","日本陆军的脑子里，到底装着什么","center","L",1),
@@ -43,6 +44,11 @@ C={ # n: (l1,l2,sub,gravity,side,scale)
 35:("南怀化的凌晨","一座反复易手的山头","忻口战役（上）：军长、师长与逐点争夺","center","L",0.95),
 36:("正面守住了","背后却被绕开","忻口战役（下）：被另一个方向改写的结局","center","L",1),
 37:("山西的账","正规战阶段结束","娘子关、太原：旧关小路与五天守城","center","L",1),
+38:("三个师，三块山区","怎样在敌后站住","晋察冀、晋冀豫、晋西北：根据地的开辟","center","L",0.9),
+39:("为什么偏偏","是上海？","淞沪会战的由来：把战场拉向长江下游","center","L",1),
+40:("先发制人","一周没吃下","八一三：虹口、公大纱厂与攻坚火力的缺口","center","R",0.85),
+41:("援军在江边","一天登陆","吴淞、川沙口：舰炮、滩头与两个师团","center","L",1),
+42:("一个村子","一天易手几次","罗店：逐村逐屋的消耗战","center","L",1),
 }
 def run(args): subprocess.run(args,check=True)
 def base(n,g):
@@ -54,7 +60,10 @@ def base(n,g):
         args+=['+append','-fill','#ffffff','-draw','rectangle 638,0 642,1080','-draw','rectangle 1278,0 1282,1080',out]
         run(args); return out
     src=f'raw/{n:02d}.jpg'
-    run(['convert',src,'-resize','1920x1080^','-gravity',g,'-extent','1920x1080',out])
+    pre=['-shave',TRIM[n]] if n in TRIM else []
+    if n==35: pre=['-gravity','east','-crop','53%x100%+0+0','+repage']  # 取跨页右半，避开装订缝
+    if n==40: pre=['-gravity','center','-crop','93%x88%+0+0','+repage']
+    run(['convert',src]+pre+['-resize','1920x1080^','-gravity',g,'-extent','1920x1080',out])
     return out
 def make(n):
     l1,l2,sub,g,side,sc=C[n]
