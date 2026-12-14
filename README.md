@@ -4,7 +4,7 @@
 * `content/转变追踪表.md`：篇二每章“三方转变”对照（对手状态 → 我方改变 → 代价与回应）
 * `content/00_写作规范与交接说明.txt`：写作规范；第八节“开场与爆点”，**第十节“转变写作规则”**（第027章起每章必须有“转变”小节）
 * `content/outline/`：七篇大纲；下一章：第043章《蕴藻浜与宝山》
-* `content/covers/`：第001–026章为现有成品封面；第027–042章封面仍待补，网页先用排版占位。真实照片优先，AI 写实图均已在 `content/封面素材来源.md` 标注
+* `content/covers/`：第001–042章封面已配齐（1920×1080）；真实照片优先，AI 写实图均已在 `content/封面素材来源.md` 标注
 * `content/修改说明.md`、`content/封面素材来源.md`、`content/original_chapters/`：篇一改稿对照、素材来源与原稿
 * `tools/`：改写方案与封面脚本（`make_covers.py` 已含第001–042章文字配置与裁切设置）
 * `src/`：浏览与导出用的网页（`npm run build` 生成单文件 `dist/index.html`）；篇二章节直接从 `content/chapters/*.txt` 解析，“转变”小节会按日军/中国军队/八路军三栏配色。
