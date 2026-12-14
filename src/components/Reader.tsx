@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { chapters, type Chapter, type Kind } from "../data";
+import { chapters, type Chapter, type Kind, type Side } from "../data";
+import CoverFallback from "./CoverFallback";
 import { saveImage, saveText } from "../download";
 import { cn } from "../utils/cn";
 
@@ -9,6 +10,13 @@ const kindStyle: Record<Kind, string> = {
   end: "border-l-4 border-sky-400 bg-sky-400/10 pl-5 pr-4 py-3 rounded-r-lg text-sky-50",
   heading: "mt-10 text-2xl font-black tracking-wide text-white",
   text: "text-stone-300",
+  shift: "pl-5 pr-4 py-3 rounded-r-lg border-l-4 text-stone-100",
+};
+
+const sideStyle: Record<Side, { box: string; tag: string; name: string }> = {
+  jp: { box: "border-rose-500 bg-rose-500/[0.07]", tag: "bg-rose-500 text-white", name: "日军" },
+  kmt: { box: "border-sky-400 bg-sky-400/[0.07]", tag: "bg-sky-400 text-black", name: "中国军队" },
+  pla: { box: "border-emerald-400 bg-emerald-400/[0.07]", tag: "bg-emerald-400 text-black", name: "八路军" },
 };
 
 const kindLabel: Partial<Record<Kind, { text: string; cls: string }>> = {
@@ -16,6 +24,8 @@ const kindLabel: Partial<Record<Kind, { text: string; cls: string }>> = {
   mid: { text: "再勾一次", cls: "bg-rose-500 text-white" },
   end: { text: "结尾悬念", cls: "bg-sky-400 text-black" },
 };
+
+const isShiftHeading = (s: string) => /^[一二三四五六七八九十]+、转变/.test(s);
 
 export default function Reader({
   chapter,
@@ -85,36 +95,51 @@ export default function Reader({
         </div>
 
         <div className="relative">
-          <img src={chapter.cover} alt={`${chapter.id}封面`} className="aspect-video w-full object-cover" />
-          <div className="absolute bottom-3 right-3 flex gap-2">
-            <button
-              onClick={() => saveImage(chapter.cover, chapter.coverFile)}
-              className="rounded-md bg-black/70 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur transition hover:bg-black"
-            >
-              下载封面
-            </button>
-          </div>
+          {chapter.cover ? (
+            <>
+              <img src={chapter.cover} alt={`${chapter.id}封面`} className="aspect-video w-full object-cover" />
+              <div className="absolute bottom-3 right-3 flex gap-2">
+                <button
+                  onClick={() => saveImage(chapter.cover!, chapter.coverFile)}
+                  className="rounded-md bg-black/70 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur transition hover:bg-black"
+                >
+                  下载封面
+                </button>
+              </div>
+            </>
+          ) : (
+            <CoverFallback chapter={chapter} />
+          )}
         </div>
 
         <div className="px-5 pb-24 pt-8 md:px-10">
           <div className="text-sm font-bold tracking-widest text-amber-400">{chapter.id}</div>
           <h1 className="mt-2 text-3xl font-black leading-tight text-white md:text-4xl">{chapter.title}</h1>
-          <p className="mt-3 text-sm text-stone-500">
-            <span className="mr-2 rounded bg-white/5 px-1.5 py-0.5 text-xs text-stone-400">原标题</span>
-            <span className="line-through decoration-stone-600">{chapter.oldTitle}</span>
-          </p>
+          {chapter.oldTitle ? (
+            <p className="mt-3 text-sm text-stone-500">
+              <span className="mr-2 rounded bg-white/5 px-1.5 py-0.5 text-xs text-stone-400">原标题</span>
+              <span className="line-through decoration-stone-600">{chapter.oldTitle}</span>
+            </p>
+          ) : (
+            <p className="mt-3 text-xs">
+              <span className="rounded bg-amber-400 px-1.5 py-0.5 font-black text-black">篇二 · 新写</span>
+              <span className="ml-2 text-stone-500">约 {chapter.chars.toLocaleString()} 字</span>
+            </p>
+          )}
           <p className="mt-4 text-sm text-stone-400">{chapter.meta}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-2 border-y border-white/10 py-3">
             {(
-              [
-                ["read", "新稿全文"],
-                ["compare", "前三秒对比"],
-              ] as const
-            ).map(([k, label]) => (
+              (chapter.isNew
+                ? ([["read", "全文"]] as const)
+                : ([
+                    ["read", "新稿全文"],
+                    ["compare", "前三秒对比"],
+                  ] as const))
+            ).map(([k, label]: readonly [string, string]) => (
               <button
                 key={k}
-                onClick={() => setTab(k)}
+                onClick={() => setTab(k as "read" | "compare")}
                 className={cn(
                   "rounded-full px-4 py-1.5 text-sm font-semibold transition",
                   tab === k ? "bg-amber-400 text-black" : "bg-white/5 text-stone-300 hover:bg-white/10",
@@ -131,7 +156,7 @@ export default function Reader({
                   onChange={(e) => setMark(e.target.checked)}
                   className="h-4 w-4 accent-amber-400"
                 />
-                标注爆点
+                标注钩子与转变
               </label>
             )}
             <button
@@ -146,25 +171,45 @@ export default function Reader({
           </div>
 
           {tab === "read" ? (
-            <article className="mt-8 space-y-5 font-serif text-[17px] leading-9">
-              {chapter.paras.map((p, i) => {
-                const prevKind = chapter.paras[i - 1]?.kind;
-                const showLabel = mark && kindLabel[p.kind] && prevKind !== p.kind;
-                const lab = kindLabel[p.kind];
-                return (
-                  <div key={i}>
-                    {showLabel && lab && (
-                      <span className={cn("mb-2 inline-block rounded px-2 py-0.5 font-sans text-xs font-bold", lab.cls)}>
-                        {lab.text}
-                      </span>
-                    )}
-                    <p className={cn(mark ? kindStyle[p.kind] : p.kind === "heading" ? kindStyle.heading : "text-stone-300")}>
-                      {p.text}
-                    </p>
-                  </div>
-                );
-              })}
-            </article>
+            <>
+              {chapter.isNew && chapter.shifts.length > 0 && <ShiftCard chapter={chapter} />}
+              <article className="mt-8 space-y-5 font-serif text-[17px] leading-9">
+                {chapter.paras.map((p, i) => {
+                  const prevKind = chapter.paras[i - 1]?.kind;
+                  const showLabel = mark && kindLabel[p.kind] && prevKind !== p.kind;
+                  const lab = kindLabel[p.kind];
+                  const isShift = p.kind === "shift";
+                  const ss = isShift && p.side ? sideStyle[p.side] : null;
+                  return (
+                    <div key={i}>
+                      {showLabel && lab && (
+                        <span className={cn("mb-2 inline-block rounded px-2 py-0.5 font-sans text-xs font-bold", lab.cls)}>
+                          {lab.text}
+                        </span>
+                      )}
+                      {mark && ss && p.sideStart && (
+                        <span className={cn("mb-2 inline-block rounded px-2 py-0.5 font-sans text-xs font-bold", ss.tag)}>
+                          {ss.name}的转变
+                        </span>
+                      )}
+                      <p
+                        className={cn(
+                          p.kind === "heading"
+                            ? cn(kindStyle.heading, mark && isShiftHeading(p.text) && "text-amber-300")
+                            : mark
+                              ? isShift
+                                ? cn(kindStyle.shift, ss ? ss.box : "border-stone-600")
+                                : kindStyle[p.kind]
+                              : "text-stone-300",
+                        )}
+                      >
+                        {p.text}
+                      </p>
+                    </div>
+                  );
+                })}
+              </article>
+            </>
           ) : (
             <Compare chapter={chapter} />
           )}
@@ -196,5 +241,24 @@ function Compare({ chapter }: { chapter: Chapter }) {
         </div>
       </section>
     </div>
+  );
+}
+
+function ShiftCard({ chapter }: { chapter: Chapter }) {
+  return (
+    <section className="mt-8 rounded-2xl border border-amber-400/30 bg-amber-400/[0.04] p-5">
+      <div className="flex items-center gap-2">
+        <span className="rounded bg-amber-400 px-2 py-0.5 text-xs font-black text-black">转变速览</span>
+        <span className="text-xs text-stone-500">对手的状态变了，各方怎么变</span>
+      </div>
+      <div className="mt-4 grid gap-3 md:grid-cols-3">
+        {chapter.shifts.map((s) => (
+          <div key={s.side} className={cn("rounded-xl border-l-4 p-4", sideStyle[s.side].box)}>
+            <div className={cn("mb-2 inline-block rounded px-2 py-0.5 text-xs font-bold", sideStyle[s.side].tag)}>{s.label}</div>
+            <p className="line-clamp-6 font-serif text-sm leading-7 text-stone-300">{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }

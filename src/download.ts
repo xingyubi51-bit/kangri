@@ -25,7 +25,7 @@ export async function zipChapters(list: Chapter[]) {
   const zip = new JSZip();
   const dir = zip.folder("chapters")!;
   list.forEach((c) => dir.file(c.file, c.raw));
-  saveBlob(await zip.generateAsync({ type: "blob" }), "烽火中的学习_篇一_新章节.zip");
+  saveBlob(await zip.generateAsync({ type: "blob" }), "烽火中的学习_全部章节.zip");
 }
 
 export async function zipCovers(list: Chapter[]) {
@@ -33,6 +33,7 @@ export async function zipCovers(list: Chapter[]) {
   const zip = new JSZip();
   const dir = zip.folder("covers")!;
   for (const c of list) {
+    if (!c.cover) continue;
     const blob = await (await fetch(c.cover)).blob();
     dir.file(c.coverFile, blob);
   }
