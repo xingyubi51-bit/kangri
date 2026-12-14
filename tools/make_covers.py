@@ -1,0 +1,91 @@
+"""封面合成脚本（ImageMagick）。
+配置表 C 里是每章的封面文字：(第一行白字, 第二行黄字, 副题, 裁切重心, 文字靠左/靠右, 字号缩放)。
+运行前需要准备：raw/NN.jpg（素材原图，来源见 content/封面素材来源.md）与 fonts/NotoSansSC_900Black.ttf（思源黑体，SIL OFL）。
+输出：covers/第NNN章_封面.jpg（1920×1080）。素材原图体积较大，未随源码打包。
+"""
+import subprocess,os,sys
+F='fonts/NotoSansSC_900Black.ttf'
+C={ # n: (l1,l2,sub,gravity,side,scale)
+1:("三支军队，一场考试","谁学得最快？","1931 · 日军、国军、红军，各自手里有什么牌","center","L",1),
+2:("头号敌人是苏联","先动手的却是中国","日本陆军的脑子里，到底装着什么","center","L",1),
+3:("铁轨被炸毁后","火车照常通过","柳条湖：一场自编自演的爆炸","center","L",1),
+4:("那一夜，枪在库里","“不抵抗”背后","东北军的编制、部署与命令链","center","L",1),
+5:("一万多人","吞下整个东北","日军只做对了一件事：抱紧铁路","center","L",1),
+6:("第一次，有人","把日军拦在江边","江桥抗战：马占山与嫩江桥","center","R",0.72),
+7:("一座没打响的城","改写了东北","锦州：撤退、国联与关东军的两只手","center","L",1),
+8:("老套筒对飞机","他们没有番号","东北义勇军：弱者的战术与困境","center","L",1),
+9:("雪地里几十个人","点燃一支火种","东北抗日游击队的严寒求生","center","L",1),
+10:("四小时拿下闸北？","结果打了一个多月","一·二八：日本海军陆战队的巷战算盘","center","L",0.9),
+11:("把每一栋楼","变成堡垒","十九路军与第五军：闸北、江湾、庙行","center","L",1),
+12:("大雾里的","背后一刀","浏河登陆：侧背登陆战术首次登场","center","L",1),
+13:("协定签字之后","三方各自改了什么","淞沪停战：一座巨大的战术试验场","center","L",0.9),
+14:("十五天，五场仗","红军怎么赢的","四次反“围剿”与运动战的成型","center","L",1),
+15:("对手不再上当","碉堡一座接一座","第五次“围剿”：红军遇到的死局","center","L",1),
+16:("八万六千人出发","不足一万到陕北","长征路上，战术是怎么被逼出来的","center","L",0.95),
+17:("一百多名骑兵","进了省会","热河：十几万守军，十几天丢一省","center","L",1),
+18:("背着大刀","摸向敌后","喜峰口夜袭：白天失利，夜里反击","center","L",1),
+19:("炮火和飞机下","三天血战","古北口：中央军的阵地防御","center","L",1),
+20:("没有大仗的四年","日军在演习","华北驻屯军：从一千多人到五千多人","center","L",1),
+21:("德式钢盔","真能脱胎换骨？","“调整师”：计划六十个，只完成约二十个","center","L",1),
+22:("这份计划","写中了一半","甲案、乙案与“以空间换时间”","center","L",1),
+23:("东京的两份文件","写下对华战争","“一击论”与“不扩大论”之争","center","L",1),
+24:("雪夜奔袭","百灵庙","绥远抗战：傅作义部的一场胜仗","center","L",1.05),
+25:("一次扣留","改变三支军队","西安事变与国共再合作的军事账","center","L",1),
+26:("战争前夜","三方家底全摊开","兵力、装备、编制、战术总表","center","L",1),
+}
+def run(args): subprocess.run(args,check=True)
+def base(n,g):
+    out=f'tmp_base_{n}.jpg'
+    if n==1:
+        args=['convert']
+        for k,gv in (('01a','center'),('01b','center'),('01c','north')):
+            args+=['(',f'raw/{k}.jpg','-resize','640x1080^','-gravity',gv,'-extent','640x1080','-colorspace','Gray','-contrast-stretch','1%x1%',')']
+        args+=['+append','-fill','#ffffff','-draw','rectangle 638,0 642,1080','-draw','rectangle 1278,0 1282,1080',out]
+        run(args); return out
+    src=f'raw/{n:02d}.jpg'
+    run(['convert',src,'-resize','1920x1080^','-gravity',g,'-extent','1920x1080',out])
+    return out
+def make(n):
+    l1,l2,sub,g,side,sc=C[n]
+    b=base(n,g)
+    out=f'covers/第{n:03d}章_封面.jpg'
+    L=(side=='L')
+    sat='38' if n in (16,17,18,26) else '70'
+    args=['convert',b,'-modulate','100,'+sat+',100','-sigmoidal-contrast','3,50%','-fill','#2a1a0a','-colorize','10%']
+    # side gradient + bottom gradient
+    args+=['(','-size','1080x1920','gradient:#000000e6-#00000000','-rotate','-90' if L else '90',')','-composite']
+    args+=['(','-size','1920x340','gradient:#00000000-#000000f2',')','-gravity','south','-composite']
+    args+=['-gravity','northwest']
+    # badge
+    args+=['-fill','#FFD21F','-stroke','none','-draw','rectangle 80,64 340,142']
+    args+=['-font',F,'-pointsize','54','-fill','#111111','-annotate','+100+70',f'第{n:03d}章']
+    args+=['-fill','white','-stroke','black','-strokewidth','8','-pointsize','46','-annotate','+365+76','烽火中的学习']
+    args+=['-stroke','none','-fill','white','-pointsize','46','-annotate','+365+76','烽火中的学习']
+    def line(txt,col,ps,y,sw):
+        ps=int(min(ps,1560/len(txt)))
+        if L:
+            gx=80; 
+            return ['-gravity','northwest',f'-pointsize',str(ps),'-stroke','black','-strokewidth',str(sw),'-fill','black','-annotate',f'+{gx}+{y}',txt,'-stroke','none','-fill',col,'-annotate',f'+{gx}+{y}',txt]
+        return ['-gravity','northeast',f'-pointsize',str(ps),'-stroke','black','-strokewidth',str(sw),'-fill','black','-annotate',f'+80+{y}',txt,'-stroke','none','-fill',col,'-annotate',f'+80+{y}',txt]
+    p1=int(150*sc); p2=int(176*sc)
+    args+=line(l1,'#FFFFFF',p1,300,18)
+    args+=line(l2,'#FFD21F',p2,300+int(p1*1.28),20)
+    # sub
+    args+=['-gravity','southwest' if L else 'southeast','-fill','#D7261E','-stroke','none','-draw','rectangle 0,0 0,0']
+    sx=80
+    subps=min(58,int(1700/len(sub)))
+    args+=['-pointsize',str(subps),'-stroke','black','-strokewidth','8','-fill','black','-annotate',f'+{sx}+70',sub,'-stroke','none','-fill','white','-annotate',f'+{sx}+70',sub]
+    args+=['-quality','92',out]
+    run(args)
+    if n==1:
+        # labels on panels
+        a=['convert',out,'-font',F,'-pointsize','70','-gravity','northwest']
+        for x,t in ((250,'日军'),(890,'国军'),(1530,'红军')):
+            a+=['-stroke','black','-strokewidth','10','-fill','black','-annotate',f'+{x}+810',t,'-stroke','none','-fill','#FFD21F','-annotate',f'+{x}+810',t]
+        a+=['-quality','92',out]; run(a)
+    return out
+if __name__=='__main__':
+    ns=[int(x) for x in sys.argv[1:]] or sorted(C)
+    for n in ns: make(n); print('cover',n)
+    for f in os.listdir('.'):
+        if f.startswith('tmp_base_'): os.remove(f)
