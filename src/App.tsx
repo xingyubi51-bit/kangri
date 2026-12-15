@@ -323,9 +323,9 @@ export default function App() {
               ["content/转变追踪表.md", "篇二每章“三方转变”对照：对手状态 → 我方改变 → 代价与回应"],
               ["content/00_写作规范与交接说明.txt", "已更新进度，并新增第十节“转变”写作规则"],
               ["content/outline/", "七篇大纲，下一章从第" + String(nextNo).padStart(3, "0") + "章接着写"],
-              ["content/covers/", "第001–058章封面全部配齐（真实照片优先，AI 图已在来源表标注）"],
+              ["content/covers/", "第001–064章封面全部配齐（真实照片优先，AI 图已在来源表标注）"],
               ["content/修改说明.md · 封面素材来源.md", "篇一改稿对照与素材授权"],
-              ["tools/make_covers.py", "封面合成脚本，含第001–058章文字与裁切配置"],
+              ["tools/make_covers.py", "封面合成脚本，含第001–064章文字与裁切配置"],
             ].map(([p, d]) => (
               <li key={p} className="rounded-lg border border-white/10 bg-white/[0.03] p-4">
                 <code className="text-amber-300">{p}</code>
