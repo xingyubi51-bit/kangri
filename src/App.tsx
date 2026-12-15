@@ -148,7 +148,7 @@ export default function App() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0b]/40 via-[#0a0a0b]/70 to-[#0a0a0b]" />
         <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-10 md:px-10 md:pt-16">
           <p className="mb-4 inline-block rounded bg-amber-400 px-2.5 py-1 text-xs font-black tracking-widest text-black">
-            篇二 · 全面抗战初期 · 已写至第{String(lastNo).padStart(3, "0")}章
+            篇二 · 篇三 · 已写至第{String(lastNo).padStart(3, "0")}章
           </p>
           <h1 className="max-w-3xl text-4xl font-black leading-[1.15] text-white md:text-6xl">
             对手一变，
@@ -156,7 +156,7 @@ export default function App() {
             <span className="text-amber-400">打法</span>就得跟着变。
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-stone-300">
-            从第027章起，接着篇一往下写：卢沟桥、平津、南口、平型关、洛川、阳明堡、三大战略区、上海八一三、罗店、南京、华北平原、山东黄河防线、晋察冀反围攻、神头岭与响堂铺、台儿庄、徐州突围、兰封、花园口决堤、武汉会战与长江要塞……每一章都有专门的“转变”小节，写清楚日军、国民革命军、八路军，面对对手不同的状态、不同的战术环境，各自改了什么、放弃了什么、付出了什么。
+            从第027章起，接着篇一往下写：卢沟桥、平津、南口、平型关、洛川、阳明堡、三大战略区、上海八一三、罗店、南京、华北平原、山东黄河防线、晋察冀反围攻、神头岭与响堂铺、台儿庄、徐州突围、兰封、花园口决堤、武汉会战与长江要塞、广州失守、八路军敌后与平原游击战、新四军、山东纵队、日军“治安肃正”、国军游击战、篇二总评、点线占领与军区制……每一章都有专门的“转变”小节，写清楚日军、国民革命军、八路军，面对对手不同的状态、不同的战术环境，各自改了什么、放弃了什么、付出了什么。
           </p>
 
           <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-4 md:grid-cols-4">
@@ -272,7 +272,7 @@ export default function App() {
       <section id="part2" className="mx-auto max-w-6xl px-5 pb-16 pt-12 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 className="text-2xl font-black text-white md:text-3xl">
-            篇二 · 全面抗战初期 <span className="ml-1 text-base font-bold text-stone-500">第027—080章（已写 {part2.length} 章）</span>
+            篇二、篇三（开篇） <span className="ml-1 text-base font-bold text-stone-500">第027—084章（已写 {part2.length} 章；篇二至第080章，篇三自第081章起）</span>
           </h2>
           <span className="text-xs text-stone-500">下一章：第{String(nextNo).padStart(3, "0")}章</span>
         </div>
@@ -323,9 +323,9 @@ export default function App() {
               ["content/转变追踪表.md", "篇二每章“三方转变”对照：对手状态 → 我方改变 → 代价与回应"],
               ["content/00_写作规范与交接说明.txt", "已更新进度，并新增第十节“转变”写作规则"],
               ["content/outline/", "七篇大纲，下一章从第" + String(nextNo).padStart(3, "0") + "章接着写"],
-              ["content/covers/", "第001–074章封面全部配齐（真实照片优先，AI 图已在来源表标注）"],
+              ["content/covers/", "第001–084章封面全部配齐（真实照片优先，AI 图已在来源表标注）"],
               ["content/修改说明.md · 封面素材来源.md", "篇一改稿对照与素材授权"],
-              ["tools/make_covers.py", "封面合成脚本，含第001–074章文字与裁切配置"],
+              ["tools/make_covers.py", "封面合成脚本，含第001–084章文字与裁切配置"],
             ].map(([p, d]) => (
               <li key={p} className="rounded-lg border border-white/10 bg-white/[0.03] p-4">
                 <code className="text-amber-300">{p}</code>
