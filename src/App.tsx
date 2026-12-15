@@ -272,7 +272,7 @@ export default function App() {
       <section id="part2" className="mx-auto max-w-6xl px-5 pb-16 pt-12 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 className="text-2xl font-black text-white md:text-3xl">
-            篇二、篇三（开篇） <span className="ml-1 text-base font-bold text-stone-500">第027—094章（已写 {part2.length} 章；篇二至第080章，篇三自第081章起）</span>
+            篇二、篇三（开篇） <span className="ml-1 text-base font-bold text-stone-500">第027—104章（已写 {part2.length} 章；篇二至第080章，篇三自第081章起）</span>
           </h2>
           <span className="text-xs text-stone-500">下一章：第{String(nextNo).padStart(3, "0")}章</span>
         </div>
@@ -323,9 +323,9 @@ export default function App() {
               ["content/转变追踪表.md", "篇二每章“三方转变”对照：对手状态 → 我方改变 → 代价与回应"],
               ["content/00_写作规范与交接说明.txt", "已更新进度，并新增第十节“转变”写作规则"],
               ["content/outline/", "七篇大纲，下一章从第" + String(nextNo).padStart(3, "0") + "章接着写"],
-              ["content/covers/", "第001–094章封面全部配齐（真实照片优先，AI 图已在来源表标注）"],
+              ["content/covers/", "第001–104章封面全部配齐（真实照片优先，AI 图已在来源表标注）"],
               ["content/修改说明.md · 封面素材来源.md", "篇一改稿对照与素材授权"],
-              ["tools/make_covers.py", "封面合成脚本，含第001–094章文字与裁切配置"],
+              ["tools/make_covers.py", "封面合成脚本，含第001–104章文字与裁切配置"],
             ].map(([p, d]) => (
               <li key={p} className="rounded-lg border border-white/10 bg-white/[0.03] p-4">
                 <code className="text-amber-300">{p}</code>
