@@ -156,7 +156,7 @@ export default function App() {
             <span className="text-amber-400">打法</span>就得跟着变。
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-stone-300">
-            从第027章起，接着篇一往下写：卢沟桥、平津、南口、平型关、洛川、阳明堡、三大战略区、上海八一三、罗店……每一章都有专门的“转变”小节，写清楚日军、国民革命军、八路军，面对对手不同的状态、不同的战术环境，各自改了什么、放弃了什么、付出了什么。
+            从第027章起，接着篇一往下写：卢沟桥、平津、南口、平型关、洛川、阳明堡、三大战略区、上海八一三、罗店、南京、华北平原、山东黄河防线、晋察冀反围攻、神头岭与响堂铺……每一章都有专门的“转变”小节，写清楚日军、国民革命军、八路军，面对对手不同的状态、不同的战术环境，各自改了什么、放弃了什么、付出了什么。
           </p>
 
           <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-4 md:grid-cols-4">
@@ -323,9 +323,9 @@ export default function App() {
               ["content/转变追踪表.md", "篇二每章“三方转变”对照：对手状态 → 我方改变 → 代价与回应"],
               ["content/00_写作规范与交接说明.txt", "已更新进度，并新增第十节“转变”写作规则"],
               ["content/outline/", "七篇大纲，下一章从第" + String(nextNo).padStart(3, "0") + "章接着写"],
-              ["content/covers/", "第001–053章封面全部配齐（第027–037章为补配；真实照片优先，AI 图已标注）"],
+              ["content/covers/", "第001–058章封面全部配齐（真实照片优先，AI 图已在来源表标注）"],
               ["content/修改说明.md · 封面素材来源.md", "篇一改稿对照与素材授权"],
-              ["tools/make_covers.py", "封面合成脚本，含第001–053章文字与裁切配置"],
+              ["tools/make_covers.py", "封面合成脚本，含第001–058章文字与裁切配置"],
             ].map(([p, d]) => (
               <li key={p} className="rounded-lg border border-white/10 bg-white/[0.03] p-4">
                 <code className="text-amber-300">{p}</code>
