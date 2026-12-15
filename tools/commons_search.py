@@ -16,7 +16,7 @@ def q(term,limit=25):
     return out
 import time
 for t in sys.argv[1:]:
-    time.sleep(10)
+    time.sleep(9)
     print('##',t)
     try:
         for r in q(t): print(' ',r)
