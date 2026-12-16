@@ -122,7 +122,7 @@ export default function Reader({
             </p>
           ) : (
             <p className="mt-3 text-xs">
-              <span className="rounded bg-amber-400 px-1.5 py-0.5 font-black text-black">{chapter.n >= 81 ? "篇三" : "篇二"} · 新写</span>
+              <span className="rounded bg-amber-400 px-1.5 py-0.5 font-black text-black">{chapter.n >= 113 ? "篇四" : chapter.n >= 81 ? "篇三" : "篇二"} · 新写</span>
               <span className="ml-2 text-stone-500">约 {chapter.chars.toLocaleString()} 字</span>
             </p>
           )}
