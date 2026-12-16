@@ -3,3 +3,5 @@ dist/
 _tmp/
 *.miora
 .DS_Store
+raw/
+fonts/
