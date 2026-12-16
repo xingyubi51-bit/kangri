@@ -1,6 +1,6 @@
 """批量下载封面素材到 raw/NN.jpg（带限流重试）。素材清单见 content/封面素材来源.md。"""
 import urllib.parse,urllib.request,time,os,sys
-UA={'User-Agent':'kangri-cover-tool/1.0 (research; contact: none)'}
+UA={'User-Agent':'kangri-cover-tool/1.1 (https://github.com/xingyubi51-bit/kangri; cover research) python-urllib'}
 L=[
 (125,"Indian troops defend Hong Kong 1941.jpg",None),
 (126,"SC 190517 - Lt. Gen. Joseph W. Stilwell with Chinese General Sun Li-jen (left) and an unidentified Chinese general in northern Burma, discussing a tactical situation over a map. 29 March, 1944.jpg",3000),

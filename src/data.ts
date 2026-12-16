@@ -129,10 +129,10 @@ const SIDE_LABEL: Record<Side, string> = { jp: "日军", kmt: "中国军队", pl
 
 const detectSide = (s: string): Side | null => {
   const m =
-    s.match(/^(?:先说|再说|最后说)(日军|国民革命军|中国军队|国军|八路军)/) ??
-    s.match(/^(日军|国民革命军|中国军队|国军|八路军)(?:这边|这一边)/);
+    s.match(/^(?:先说|再说|最后说)(日军|国民革命军|中国军队|国军|八路军|新四军|东北抗联|抗联)/) ??
+    s.match(/^(日军|国民革命军|中国军队|国军|八路军|新四军|东北抗联|抗联)(?:这边|这一边)/);
   if (!m) return null;
-  return m[1] === "日军" ? "jp" : m[1] === "八路军" ? "pla" : "kmt";
+  return m[1] === "日军" ? "jp" : ["八路军", "新四军", "东北抗联", "抗联"].includes(m[1]) ? "pla" : "kmt";
 };
 
 const parseNew = (n: number, raw: string): Chapter => {
